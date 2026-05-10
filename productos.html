@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Vertical</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>CALEIRO <span> CYS</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html" class="active">Catálogo</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="carrito.html">Mi Carrito</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="main-catalog">
+        <h2 class="title-v">EXPLORA NUESTROS PRODUCTOS </h2>
+
+        <div class="vertical-menu">
+            <div class="category-block">
+                <div class="category-header" onclick="toggleCategory('lacteos')">
+                    <img src="https://images.unsplash.com/photo-1550583726-296521800fcb?q=80&w=200&auto=format&fit=crop" alt="Lácteos">
+                    <div class="cat-info">
+                        <h3>Lácteos</h3>
+                        <p>Leche, quesos y más</p>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div id="lacteos" class="category-content">
+                    <div class="product-item">
+                        <span>Leche Entera 1L</span>
+                        <strong>$3.800</strong>
+                        <button class="btn-sm">Agregar</button>
+                    </div>
+                    <div class="product-item">
+                        <span>Queso Campesino</span>
+                        <strong>$8.500</strong>
+                        <button class="btn-sm">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-block">
+                <div class="category-header" onclick="toggleCategory('granero')">
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=200&auto=format&fit=crop" alt="Granero">
+                    <div class="cat-info">
+                        <h3>Granero</h3>
+                        <p>Arroz, frijol y granos</p>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div id="granero" class="category-content">
+                    <div class="product-item">
+                        <span>Arroz Integral 1kg</span>
+                        <strong>$4.500</strong>
+                        <button class="btn-sm">Agregar</button>
+                    </div>
+                    <div class="product-item">
+                        <span>Frijol Bola Roja 1lb</span>
+                        <strong>$5.200</strong>
+                        <button class="btn-sm">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-block">
+                <div class="category-header" onclick="toggleCategory('aseo')">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=200&auto=format&fit=crop" alt="Aseo">
+                    <div class="cat-info">
+                        <h3>Aseo</h3>
+                        <p>Limpieza para el hogar</p>
+                    </div>
+                    <span class="arrow">▼</span>
+                </div>
+                <div id="aseo" class="category-content">
+                    <div class="product-item">
+                        <span>Detergente en Polvo</span>
+                        <strong>$9.000</strong>
+                        <button class="btn-sm">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 COLEIRO CYS </p>
+    </footer>
+
+    <script>
+        function toggleCategory(id) {
+            // Cerramos todas las demás categorías antes de abrir la nueva (opcional)
+            var contents = document.getElementsByClassName("category-content");
+            for (var i = 0; i < contents.length; i++) {
+                if(contents[i].id !== id) {
+                    contents[i].style.display = "none";
+                }
+            }
+
+            // Cambiamos el estado de la categoría seleccionada
+            var x = document.getElementById(id);
+            if (x.style.display === "block") {
+                x.style.display = "none";
+            } else {
+                x.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
